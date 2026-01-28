@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnduranceMetrics | Garmin Connect Analyzer</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Garmin Connect analytics</p>
+        <h1>EnduranceMetrics</h1>
+        <p class="subtitle">Analyze your Garmin Connect account with secure server-side access.</p>
+      </div>
+      <div class="hero-card">
+        <h3>Garmin Login</h3>
+        <p>Enter your Garmin Connect credentials to fetch your activities.</p>
+        <form id="loginForm">
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="loginEmail" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" id="loginPassword" required />
+          </label>
+          <button type="submit" class="primary">Login</button>
+        </form>
+        <div id="loginStatus" class="status"></div>
+      </div>
+      <div class="hero-card" id="queryCard" style="display: none;">
+        <h3>Fetch activities</h3>
+        <p>Select a date range to analyze your Garmin activities.</p>
+        <form id="queryForm">
+          <label class="field">
+            <span>Start date</span>
+            <input type="date" id="startDate" />
+          </label>
+          <label class="field">
+            <span>End date</span>
+            <input type="date" id="endDate" />
+          </label>
+          <label class="field">
+            <span>Max activities</span>
+            <input type="number" id="limit" min="1" max="2000" value="200" />
+          </label>
+          <button type="submit" class="primary">Analyze</button>
+          <button type="button" class="primary secondary" id="logoutBtn">Logout</button>
+        </form>
+        <div id="uploadStatus" class="status"></div>
+      </div>
+      <div class="hero-card" id="tokenCard" style="display: none;">
+          <h3>Upload MFA tokens</h3>
+          <p>Generate Garmin tokens locally (MFA) and upload the .zip to use them on the server.</p>
+          <form id="tokenForm">
+            <input type="file" id="tokenFile" accept=".zip" required />
+            <button type="submit" class="primary secondary">Upload tokens</button>
+          </form>
+          <div id="tokenStatus" class="status"></div>
+        </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Total Summary</h3>
+        <div class="metrics" id="summaryMetrics">
+          <p class="muted">Select a date range to see totals.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Sports Breakdown</h3>
+        <div id="sportsBreakdown" class="metrics"></div>
+      </div>
+      <div class="card">
+        <h3>Weekly Volume</h3>
+        <canvas id="weeklyChart" height="180"></canvas>
+      </div>
+      <div class="card">
+        <h3>Monthly Volume</h3>
+        <canvas id="monthlyChart" height="180"></canvas>
+      </div>
+    </section>
+
+    <section class="card table-card">
+      <div class="table-header">
+        <h3>Activities</h3>
+        <input type="search" id="activitySearch" placeholder="Filter by sport or name" />
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Sport</th>
+              <th>Distance (km)</th>
+              <th>Duration (h)</th>
+              <th>Avg HR</th>
+              <th>Avg Power</th>
+              <th>Ascent (m)</th>
+            </tr>
+          </thead>
+          <tbody id="activitiesTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
